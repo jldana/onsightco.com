@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hokkaido after the conference, April 2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F2F4F1;
+  --surface: #FFFFFF;
+  --ink: #23282C;
+  --muted: #5E676D;
+  --line: #D3D9D6;
+  --sea: #24597A;
+  --sasa: #4D6A47;
+  --blossom: #B44C6E;
+  --water: #E2EBEE;
+  --landfill: #FAFBF8;
+  --coast: #B9C4C1;
+  --serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", Georgia, serif;
+  --sans: "Zen Kaku Gothic New", "Hiragino Sans", "Yu Gothic", system-ui, -apple-system, "Segoe UI", sans-serif;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #161B1E; --surface: #1D2428; --ink: #E6EAE8; --muted: #9AA5AB;
+    --line: #2E373C; --sea: #82B6D6; --sasa: #9BBC92; --blossom: #E79AB2;
+    --water: #10171A; --landfill: #222A2E; --coast: #3B474C;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #161B1E; --surface: #1D2428; --ink: #E6EAE8; --muted: #9AA5AB;
+  --line: #2E373C; --sea: #82B6D6; --sasa: #9BBC92; --blossom: #E79AB2;
+  --water: #10171A; --landfill: #222A2E; --coast: #3B474C;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-text-size-adjust: 100%;
+}
+.wrap { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 4rem; }
+
+header h1 {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: clamp(2.1rem, 7vw, 3.3rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.75rem;
+}
+header p { color: var(--muted); margin: 0; max-width: 34rem; }
+
+.picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  margin: 2.25rem 0 0;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.picker button {
+  font: inherit;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-left: 1.5px solid var(--ink);
+  padding: 0.9rem 0.5rem;
+  cursor: pointer;
+  text-align: center;
+}
+.picker button:first-child { border-left: 0; }
+.picker button .n { display: block; font-family: var(--serif); font-weight: 800; font-size: 1.9rem; line-height: 1; }
+.picker button .l { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 0.25rem; }
+.picker button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.picker button[aria-pressed="true"] .l { color: var(--bg); opacity: 0.8; }
+.picker button:focus-visible { outline: 3px solid var(--sea); outline-offset: -5px; }
+
+.total {
+  margin: 1.5rem 0 0;
+  padding: 1.25rem 0 1.5rem;
+  border-bottom: 1.5px solid var(--ink);
+}
+.total .yen {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: clamp(1.8rem, 6.5vw, 2.6rem);
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+.total .usd { font-size: 1.1rem; color: var(--sea); font-weight: 700; margin-top: 0.2rem; }
+.total .basis { font-size: 0.875rem; color: var(--muted); margin-top: 0.5rem; }
+
+ol.days { list-style: none; margin: 0; padding: 0; }
+.day {
+  display: grid;
+  grid-template-columns: 3.25rem 1fr;
+  gap: 0 1rem;
+  padding: 2rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.day .num {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 2.6rem;
+  line-height: 1;
+  color: var(--sea);
+}
+.day.hakodate .num { color: var(--blossom); }
+.day h2 {
+  font-family: var(--serif);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin: 0.15rem 0 0.2rem;
+}
+.day .route { font-size: 0.9rem; color: var(--sasa); font-weight: 500; margin: 0 0 0.75rem; }
+.day .plan { margin: 0 0 1rem; max-width: 36rem; }
+.costs { width: 100%; border-collapse: collapse; font-size: 0.925rem; }
+.costs td { padding: 0.4rem 0; border-top: 1px solid var(--line); vertical-align: top; }
+.costs td.amt { text-align: right; white-space: nowrap; padding-left: 1rem; font-variant-numeric: tabular-nums; }
+.costs tr.sub td { font-weight: 700; border-top: 1.5px solid var(--ink); padding-top: 0.55rem; }
+.costs tr.sub .usdsmall { display: block; font-weight: 500; color: var(--muted); font-size: 0.85rem; }
+.aside { font-size: 0.875rem; color: var(--muted); margin: 0.75rem 0 0; }
+
+section.notes { margin-top: 2.5rem; }
+section.notes h3 { font-family: var(--serif); font-weight: 800; font-size: 1.25rem; margin: 2rem 0 0.5rem; }
+section.notes p { margin: 0 0 0.75rem; max-width: 36rem; }
+footer { margin-top: 3rem; font-size: 0.8rem; color: var(--muted); }
+
+.mapfig { margin: 1.25rem 0 0; }
+.map { display: block; width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--line); }
+.map .sea { fill: var(--water); }
+.map .land { fill: var(--landfill); stroke: var(--coast); stroke-width: 1.2; stroke-linejoin: round; }
+.map .leg { fill: none; stroke: var(--sea); stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+.map .leg.train { stroke: var(--blossom); stroke-dasharray: 2 9; }
+.map text { font-family: var(--sans); paint-order: stroke; stroke: var(--landfill); stroke-width: 5px; stroke-linejoin: round; }
+.map .stops text { font-size: 19px; font-weight: 700; fill: var(--ink); }
+.map .stops text.sub { font-size: 15px; font-weight: 400; fill: var(--muted); }
+.map .stops circle { fill: var(--ink); stroke: var(--landfill); stroke-width: 3; }
+.map .times text { font-size: 16px; font-weight: 700; fill: var(--sea); }
+.map .times text.train-time { fill: var(--blossom); stroke: var(--water); }
+.map .water-labels text { font-family: var(--serif); font-size: 16px; fill: var(--muted); stroke: var(--water); }
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+.legend svg { vertical-align: middle; margin-right: 0.35rem; }
+.legend .drive { stroke: var(--sea); }
+.legend .rail { stroke: var(--blossom); }
+
+@media (max-width: 30rem) {
+  .day { grid-template-columns: 2.4rem 1fr; gap: 0 0.75rem; }
+  .day .num { font-size: 2rem; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .picker button { transition: background-color 0.15s, color 0.15s; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Hokkaido, after the conference</h1>
+    <p>Mid-April 2027, starting from Sapporo, for two adults and a five-year-old who skis. Spring snow in Niseko, onsen country around the volcanic lakes, and Hakodate if you stay the full week.</p>
+  </header>
+
+  <div class="picker" role="group" aria-label="Trip length">
+    <button type="button" data-len="3" aria-pressed="false"><span class="n">3</span><span class="l">days</span></button>
+    <button type="button" data-len="5" aria-pressed="false"><span class="n">5</span><span class="l">days</span></button>
+    <button type="button" data-len="7" aria-pressed="false"><span class="n">7</span><span class="l">days</span></button>
+  </div>
+
+  <figure class="mapfig">
+<svg class="map" viewBox="0 0 600 644" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="mapTitle">
+<title id="mapTitle">Route map of southwest Hokkaido with drive and train times</title>
+<rect width="600" height="644" class="sea"/>
+<path class="land" d="M280.4,677.8L289.7,662.9L287.2,653.3L290.7,645.3L313.3,665.9L329.5,667.2L340.8,673.6L342.8,678.2L280.4,677.8ZM624.2,354.2L606.4,336.8L569.8,327.4L564.9,320.3L530.4,291.5L517.0,287.7L515.2,284.4L512.9,287.4L512.4,283.8L499.2,280.5L470.3,278.5L486.5,268.5L470.2,275.7L468.9,273.0L466.9,280.0L436.7,286.9L400.2,307.6L364.5,337.3L352.3,341.7L343.7,349.3L311.7,389.4L299.6,383.9L295.2,377.6L300.3,373.6L307.9,381.7L309.3,378.8L307.7,375.1L314.5,373.6L306.8,373.2L309.3,371.2L291.9,366.3L287.5,349.3L280.4,335.4L272.2,332.1L263.0,322.3L257.7,322.1L259.1,315.8L255.6,314.5L256.1,309.6L239.9,293.7L223.2,292.8L208.4,299.2L196.2,292.0L179.6,292.8L155.4,321.2L141.4,349.3L131.6,386.2L134.2,405.8L147.6,414.5L162.2,418.3L199.0,452.5L209.6,454.6L227.4,447.8L235.1,448.6L239.2,444.5L252.6,452.0L256.0,462.3L263.0,465.4L263.5,472.2L267.7,479.4L289.5,496.9L302.2,519.5L315.4,527.5L331.0,529.7L349.5,540.7L349.3,548.6L358.1,553.2L359.1,558.6L352.0,564.3L340.6,563.9L326.0,584.2L304.5,589.7L287.2,577.0L256.2,567.9L245.9,570.6L242.3,575.4L243.2,577.8L238.0,579.4L235.7,571.8L238.1,564.5L241.3,570.6L244.3,565.9L241.8,557.2L235.0,552.6L222.8,553.6L217.2,560.1L213.0,578.8L200.1,586.1L194.2,593.1L182.7,592.9L173.8,598.3L170.6,614.6L169.8,631.9L172.3,642.7L169.9,649.1L164.7,655.4L153.6,655.8L127.3,667.4L122.5,678.2L72.7,678.2L69.6,674.0L59.0,643.7L58.5,625.1L64.8,596.2L80.6,568.5L80.5,557.6L88.6,558.0L92.9,552.1L94.1,540.5L92.4,536.8L90.3,537.9L95.0,535.3L97.3,527.3L94.4,503.0L95.7,499.9L92.4,490.2L88.9,489.3L87.5,481.8L83.4,479.1L76.7,463.4L69.0,453.3L60.1,448.0L43.2,446.4L30.4,418.7L11.7,413.1L6.3,403.5L8.9,398.7L4.2,386.2L7.9,371.7L12.6,369.4L19.8,358.2L23.6,346.4L23.3,338.0L25.6,334.7L23.3,322.3L24.2,312.8L18.3,283.5L29.8,265.7L43.9,258.0L74.0,256.1L78.7,251.9L81.1,244.8L98.0,236.3L109.1,211.0L121.2,221.4L124.2,231.0L138.9,227.6L138.9,210.6L148.5,201.3L160.1,178.6L193.1,155.4L194.1,141.7L189.2,140.0L186.4,130.8L178.6,123.2L170.1,104.1L152.7,91.3L144.0,77.4L146.6,66.1L144.6,64.6L147.7,62.4L146.7,56.7L148.8,56.4L152.5,45.5L149.2,39.2L168.7,40.8L177.6,35.3L180.3,28.6L178.2,26.3L186.7,26.0L191.1,31.3L194.6,30.9L207.6,47.0L214.2,52.0L220.0,51.4L223.9,55.6L221.7,58.9L222.8,62.1L242.1,67.6L247.6,73.1L256.8,76.0L256.6,83.4L260.5,86.3L274.7,85.0L277.9,78.5L280.7,82.6L291.0,80.8L294.3,75.3L316.7,71.3L317.7,76.4L313.0,83.2L315.3,87.3L352.9,103.5L384.7,85.4L418.5,41.1L419.7,10.2L402.1,-23.6L404.6,-33.9L625.0,-33.9L624.2,354.2Z"/>
+<g class="water-labels">
+<text x="80" y="190" text-anchor="middle">Sea of Japan</text>
+<text x="450" y="450" text-anchor="middle">Pacific Ocean</text>
+<text x="238" y="398" text-anchor="middle">Uchiura Bay</text>
+</g>
+<g class="legs">
+<path data-lens="3 5 7" class="leg" d="M401,132 Q356,100 311,88"/>
+<path data-lens="3 5 7" class="leg" d="M311,88 Q262,130 239,199"/>
+<path data-lens="3" class="leg" d="M239,199 C300,245 400,190 486,229"/>
+<path data-lens="5 7" class="leg" d="M239,199 Q272,250 268,300"/>
+<path data-lens="5 7" class="leg" d="M268,300 Q305,322 349,323"/>
+<path data-lens="5 7" class="leg" d="M349,323 Q396,290 413,230"/>
+<path data-lens="5 7" class="leg" d="M413,230 L486,229"/>
+<path data-lens="7" class="leg train" d="M486,229 L462,275 L340,345 L255,318 L158,325 L208,454 L244,569"/>
+</g>
+<g class="times">
+<text data-lens="3 5 7" x="357" y="96" text-anchor="middle">40 min</text>
+<text data-lens="3 5 7" x="250" y="138" text-anchor="end">1.5 h</text>
+<text data-lens="3" x="360" y="245" text-anchor="middle">2.5 h</text>
+<text data-lens="5 7" x="285" y="256" text-anchor="start">1 h</text>
+<text data-lens="5 7" x="305" y="303" text-anchor="middle">1 h</text>
+<text data-lens="5 7" x="397" y="292" text-anchor="start">1 h</text>
+<text data-lens="5 7" x="450" y="252" text-anchor="middle">40 min</text>
+<text data-lens="7" class="train-time" x="236" y="508" text-anchor="start">3.5 h by train</text>
+</g>
+<g class="stops">
+<g data-lens="3 5 7"><circle cx="401" cy="132" r="7"/><text x="412" y="137">Sapporo</text><text class="sub" x="412" y="156">conference</text></g>
+<g data-lens="3 5 7"><circle cx="311" cy="88" r="7"/><text x="301" y="76" text-anchor="end">Otaru</text></g>
+<g data-lens="3 5 7"><circle cx="239" cy="199" r="7"/><text x="228" y="205" text-anchor="end">Niseko</text></g>
+<g data-lens="5 7"><circle cx="268" cy="300" r="7"/><text x="256" y="292" text-anchor="end">Lake Tōya</text></g>
+<g data-lens="5 7"><circle cx="349" cy="323" r="7"/><text x="368" y="366" text-anchor="middle">Noboribetsu</text></g>
+<g data-lens="5 7"><circle cx="413" cy="230" r="7"/><text x="413" y="214" text-anchor="middle">Lake Shikotsu</text></g>
+<g data-lens="3 5 7"><circle cx="486" cy="229" r="7"/><text x="497" y="224">Chitose</text><text class="sub" x="497" y="243">airport</text></g>
+<g data-lens="7"><circle cx="244" cy="569" r="7"/><text x="256" y="575">Hakodate</text></g>
+</g>
+</svg>
+    <figcaption class="legend">
+      <span><svg width="28" height="8" aria-hidden="true"><line class="drive" x1="2" y1="4" x2="26" y2="4" stroke-width="3" stroke-linecap="round"/></svg>Drive</span>
+      <span><svg width="28" height="8" aria-hidden="true"><line class="rail" x1="2" y1="4" x2="26" y2="4" stroke-width="3" stroke-linecap="round" stroke-dasharray="1 6"/></svg>Train</span>
+      <span>Times are typical one-way, without stops.</span>
+    </figcaption>
+  </figure>
+
+  <div class="total" aria-live="polite">
+    <div class="yen" id="totYen"></div>
+    <div class="usd" id="totUsd"></div>
+    <div class="basis">For two adults and one child, on the ground in Hokkaido. Flights to and from Japan aren’t included.</div>
+  </div>
+
+  <ol class="days" id="days"></ol>
+
+  <section class="notes">
+    <h3>What the numbers assume</h3>
+    <p>Two adults and a five-year-old sharing one room, a compact rental car with full insurance and a child seat, and ¥155 to the dollar. Food runs from convenience-store breakfasts and ramen lunches at the low end to sit-down sushi and izakaya dinners at the high end.</p>
+    <p>Not included: international flights, gear rental, and the departure flight if you leave from Hakodate (Hakodate to Tokyo Haneda usually runs about ¥15,000–35,000 per adult one way, with child fares lower).</p>
+
+    <h3>Before you book</h3>
+    <p>Get an International Driving Permit from AAA before you leave; a US license alone won’t get you a rental car in Japan. Rentals usually still have winter tires in mid-April. Japan requires a child seat for kids under six, so reserve one with the car.</p>
+    <p>Niseko’s published 2026–27 prices list a child tier for ages 4 to 12, so the lift costs here budget a child ticket for her. Some spring promotions have given preschoolers a free pass, so ask at the counter. Kids’ ski school programs often wind down after March; if you want a lesson that frees up both of you, book it ahead and confirm it runs in April.</p>
+    <p>Niseko’s Grand Hirafu and Annupuri are scheduled to run lifts through May 5, 2027. Hanazono closes April 11 and Niseko Village April 4, so stick to Hirafu and Annupuri. April falls in the “final season” price period; the spring-season adult day ticket is ¥8,800 at the counter, and the costs here assume final-season tickets cost no more than that.</p>
+    <p>Golden Week starts April 29. Leaving before then keeps prices and crowds down.</p>
+    <p>If you tour off the lifts, check the Niseko avalanche bulletin every morning, and hire a local guide for Yōtei. Most onsen welcome kids, and a private family bath (kashikiri) makes it easier for all three of you to soak together.</p>
+  </section>
+
+  <footer>Costs are estimates for planning, checked November 2026. Prices and lift dates can change before April.</footer>
+</div>
+
+<script>
+(function () {
+  var RATE = 155;
+
+  var DAYS = [
+    { n: 1, lens: [3, 5, 7], title: "Otaru", route: "Sapporo to Otaru, 40 minutes",
+      plan: "Pick up the car in Sapporo and drive to Otaru. Walk the canal district and the glassworks along Sakaimachi street; the music box museum at the end of the street is the one she’ll remember. Have sushi on Sushi-dori and stay overnight in Otaru.",
+      items: [["Rental car with child seat", 9500, 16000], ["Hotel or small ryokan, room for three", 20000, 48000], ["Food for three", 12000, 30000], ["Glassworks, music box museum, extras", 0, 5000]] },
+
+    { n: 2, lens: [3, 5, 7], title: "Niseko", route: "Otaru to Niseko, about 1.5 hours",
+      plan: "Drive over in the morning and ski the afternoon together on Grand Hirafu. Spring corn snow is usually soft by late morning, and the gondola gets all three of you to long, wide cruisers. End the day at an onsen; many have a private family bath you can book by the hour.",
+      items: [["Rental car with child seat", 9500, 16000], ["Fuel", 3000, 5000], ["All Mountain lift tickets, two adults and one child", 18000, 24000], ["Lodge or apartment for three", 20000, 50000], ["Onsen entry or family bath", 2500, 4000], ["Food for three", 12000, 30000]] },
+
+    { n: 3, lens: [3], title: "Niseko, then fly out", route: "Niseko to New Chitose Airport, about 2.5 hours",
+      plan: "Ski together in the morning. If conditions allow, one of you can slip out an Annupuri gate for a quick lap while the other stays with her. Then drive to New Chitose and return the car.",
+      items: [["Rental car with child seat", 9500, 16000], ["Fuel", 3000, 6000], ["All Mountain lift tickets, two adults and one child", 18000, 24000], ["Food for three", 10000, 24000]] },
+
+    { n: 3, lens: [5, 7], title: "Niseko, tag-team day", route: "A second full day on the mountain",
+      plan: "Split the day: one parent tours in the morning while the other skis with her, then you swap at lunch. Annupuri’s gates off the top lift give quick spring laps that fit in half a day. Yōtei takes a full day, so it only works if one of you does it as a solo guided day. Stay a second night in Niseko.",
+      items: [["Rental car with child seat", 9500, 16000], ["Fuel", 1000, 3000], ["All Mountain lift tickets, two adults and one child", 18000, 24000], ["Lodge or apartment for three", 20000, 50000], ["Food for three", 10000, 24000]],
+      aside: "A guided Yōtei day for one parent adds roughly ¥30,000–50,000." },
+
+    { n: 4, lens: [5, 7], title: "Lake Tōya and Noboribetsu", route: "Niseko to Tōya, 1 hour; Tōya to Noboribetsu, 1 hour",
+      plan: "Take the Usu-zan ropeway up to the active crater rim above Lake Tōya, then continue to Noboribetsu. Hell Valley’s boardwalks are short, steaming and a big hit with kids. Stay at a ryokan with its own onsen; ask for a family bath and a kids’ dinner when you book.",
+      items: [["Rental car with child seat", 9500, 16000], ["Fuel", 3000, 5000], ["Usu-zan ropeway, two adults and one child", 4500, 5500], ["Ryokan with dinner and breakfast, three people", 50000, 110000], ["Lunch for three", 4000, 10000]] },
+
+    { n: 5, lens: [5], title: "Lake Shikotsu, then fly out", route: "Noboribetsu to Shikotsu, 1 hour; Shikotsu to New Chitose, 40 minutes",
+      plan: "Drive to Lake Shikotsu, a deep, clear caldera lake ringed by volcanoes. Walk the lakeshore and have lunch in Shikotsu Kohan village, then return the car at New Chitose.",
+      items: [["Rental car with child seat", 9500, 16000], ["Fuel", 2000, 4000], ["Food for three", 8000, 18000]] },
+
+    { n: 5, lens: [7], title: "Lake Shikotsu", route: "Noboribetsu to Shikotsu, 1 hour",
+      plan: "Drive to Lake Shikotsu, a deep, clear caldera lake ringed by volcanoes. Keep it an easy day: walk the lakeshore and poke around Shikotsu Kohan village, then stay at a lakeside onsen hotel.",
+      items: [["Rental car with child seat", 9500, 16000], ["Fuel", 2000, 4000], ["Lakeside onsen hotel with dinner and breakfast, three people", 38000, 85000], ["Lunch for three", 4000, 10000]] },
+
+    { n: 6, lens: [7], title: "Hakodate", route: "Return the car at Chitose, then the train to Hakodate, about 3.5 hours",
+      plan: "Drop the car near New Chitose and catch the Hokuto limited express from Minami-Chitose. In Hakodate, walk the Motomachi hillside with its old churches and consulates, then take the ropeway up Mt. Hakodate for the night view.",
+      items: [["Fuel top-up before returning the car", 1000, 3000], ["Hokuto limited express for three", 16000, 26000], ["Hotel, room for three", 14000, 38000], ["Mt. Hakodate ropeway, round trips for three", 3600, 5000], ["Food for three", 12000, 30000]],
+      aside: "Preschoolers ride JR free if they share your seat. Reserving her own seat costs a child fare, roughly half the adult fare; that’s the high end here.",
+      hakodate: true },
+
+    { n: 7, lens: [7], title: "Hakodate morning market, then leave", route: "Hakodate Airport, 20 minutes by bus",
+      plan: "Eat a seafood rice bowl at the morning market, then visit Goryōkaku, the star-shaped fort; the cherry trees there are usually the first in Hokkaido to bloom, around late April, so you might catch the start. Fly out from Hakodate, or take the Shinkansen south toward Tokyo.",
+      items: [["Morning market breakfast for three", 5000, 12000], ["Goryōkaku Tower, two adults and one child", 2000, 3000], ["Lunch for three", 4000, 10000], ["Airport bus for three", 1000, 2000]],
+      aside: "The flight out of Hakodate isn’t included in the total.",
+      hakodate: true }
+  ];
+
+  function yen(v) { return "¥" + (Math.round(v / 1000) * 1000).toLocaleString("en-US"); }
+  function usd(v) { return "$" + (Math.round(v / RATE / 5) * 5).toLocaleString("en-US"); }
+  function sum(items, i) { return items.reduce(function (a, it) { return a + it[i]; }, 0); }
+
+  var daysEl = document.getElementById("days");
+  var buttons = document.querySelectorAll(".picker button");
+
+  function render(len) {
+    var list = DAYS.filter(function (d) { return d.lens.indexOf(len) !== -1; });
+    var lo = 0, hi = 0;
+    daysEl.innerHTML = "";
+    list.forEach(function (d) {
+      var dlo = sum(d.items, 1), dhi = sum(d.items, 2);
+      lo += dlo; hi += dhi;
+      var li = document.createElement("li");
+      li.className = "day" + (d.hakodate ? " hakodate" : "");
+      var rows = d.items.map(function (it) {
+        var amt = it[1] === 0 ? "up to " + yen(it[2]) : yen(it[1]) + "–" + yen(it[2]);
+        return "<tr><td>" + it[0] + "</td><td class=\"amt\">" + amt + "</td></tr>";
+      }).join("");
+      rows += "<tr class=\"sub\"><td>Day total</td><td class=\"amt\">" + yen(dlo) + "–" + yen(dhi) +
+              "<span class=\"usdsmall\">" + usd(dlo) + "–" + usd(dhi) + "</span></td></tr>";
+      li.innerHTML =
+        "<div class=\"num\" aria-hidden=\"true\">" + d.n + "</div>" +
+        "<div><h2><span class=\"visually-day\">Day " + d.n + ": </span>" + d.title + "</h2>" +
+        "<p class=\"route\">" + d.route + "</p>" +
+        "<p class=\"plan\">" + d.plan + "</p>" +
+        "<table class=\"costs\"><tbody>" + rows + "</tbody></table>" +
+        (d.aside ? "<p class=\"aside\">" + d.aside + "</p>" : "") +
+        "</div>";
+      daysEl.appendChild(li);
+    });
+    document.getElementById("totYen").textContent = yen(lo) + "–" + yen(hi);
+    document.getElementById("totUsd").textContent = usd(lo) + "–" + usd(hi) + " for the " + len + "-day trip";
+    buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(+b.dataset.len === len)); });
+    document.querySelectorAll(".map [data-lens]").forEach(function (el) {
+      el.style.display = el.getAttribute("data-lens").split(" ").indexOf(String(len)) !== -1 ? "" : "none";
+    });
+    try { localStorage.setItem("len", String(len)); } catch (e) {}
+  }
+
+  buttons.forEach(function (b) {
+    b.addEventListener("click", function () { render(+b.dataset.len); });
+  });
+
+  var start = 5;
+  try { var s = +localStorage.getItem("len"); if ([3, 5, 7].indexOf(s) !== -1) start = s; } catch (e) {}
+  render(start);
+})();
+</script>
+<style>
+.visually-day { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>
+</body>
+</html>
