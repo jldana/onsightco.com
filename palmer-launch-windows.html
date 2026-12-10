@@ -36,7 +36,7 @@ body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--sa
 .pl-h2 { font-size: 18px; font-weight: 600; margin: 0 0 4px; }
 .pl-sub { font-size: 13px; color: var(--muted); margin: 0 0 10px; }
 .pl-chart { position: relative; min-height: 260px; }
-.pl-strip { position: relative; min-height: 320px; }
+.pl-strip { position: relative; min-height: 680px; }
 .pl-legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 13px; color: var(--muted); margin-top: 10px; }
 .pl-li { display: inline-flex; align-items: center; gap: 6px; }
 .pl-tip { position: absolute; pointer-events: none; background: var(--panel); border: 1px solid var(--line); box-shadow: 0 4px 14px rgba(0,0,0,.15); border-radius: 8px; padding: 6px 8px; font-size: 13px; white-space: nowrap; z-index: 2; }
@@ -86,7 +86,7 @@ svg text { font-size: 12px; fill: var(--muted); font-family: var(--sans); }
   </section>
 
   <section class="pl-card">
-    <h2 class="pl-h2">Two weeks at a glance</h2>
+    <h2 class="pl-h2">A month at a glance</h2>
     <p class="pl-sub">Each row is a day, midnight to midnight. Green is open water for all boats. Tap a row to plot that day above.</p>
     <div class="pl-strip" id="strip"></div>
     <div class="pl-legend">
@@ -274,14 +274,14 @@ const RAW = "12-01:9,5,-1,-6,-7,-4,3,14,25,32,32,27,15,-1,-17,-31,-40,-42,-38,-2
   function drawStrip() {
     const el = $('strip');
     const first = dayStart(SEL), lastT = pts[pts.length - 1].t;
-    const days = d3.range(14).map((i) => first + i * 24 * H).filter((t) => t < lastT);
+    const days = d3.range(30).map((i) => first + i * 24 * H).filter((t) => t < lastT);
     const W = Math.max(300, el.clientWidth || 600), labelW = 78, rowH = 18, gap = 4, top = 20;
     const HT = top + days.length * (rowH + gap);
     const x = d3.scaleLinear([0, 24 * H], [labelW + 14, W - 20]);
     const STEP = 10 * 60e3;
     el.replaceChildren();
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', HT).attr('viewBox', `0 0 ${W} ${HT}`)
-      .attr('role', 'img').attr('aria-label', `Launch restrictions by time of day for the 14 days from ${fmtLong(new Date(first))}`);
+      .attr('role', 'img').attr('aria-label', `Launch restrictions by time of day for the 30 days from ${fmtLong(new Date(first))}`);
     svg.append('g').attr('transform', `translate(0,${top - 4})`)
       .call(d3.axisTop(x).tickValues(d3.range(0, 25, W < 520 ? 6 : 3).map((h) => h * H)).tickFormat((v) => String(v / H).padStart(2, '0') + ':00').tickSize(3))
       .call((g) => g.select('.domain').remove());
