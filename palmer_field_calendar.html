@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palmer field calendar</title>
+<meta name="claude:search" content="A season field calendar for snow sampling around Palmer Station, laid out as one row per week from mid-December to late March. Colour-coded chips show the weekly Point 8 and Bonaparte visits, weekly local boat runs alternating between two island clusters, small boat icons showing the morning tide launch window, and three-day far boat trips that alternate between two distant sites. Tap any day to see the sites, cameras and sample checklist. Like a field logbook or expedition planner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a field team's planning sheet, clear and quick to scan
+   IDEA the laminated season board pinned up in a field station lab
+   PICTURE the season itself: one row per week, site chips in their colours, far trips as long bars
+   COLOUR white / deep sea ground strip; blue Point 8, teal Bonaparte, algae pink local boat, survival orange far boat
+   TYPE Barlow Condensed for headings and chips + Inter
+   LAYOUT laptop: calendar left, sticky day detail right; phone: title, calendar, detail, totals */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071c26);--ink:light-dark(#0b2230,#e6f1f6);--mut:light-dark(#5a6d78,#93aab5);--line:light-dark(#dfe7ec,#1d3a48);--sea:light-dark(#0d3b4f,#0d3b4f);--card:light-dark(#f3f7f9,#0c2835);--p8:#1f6fd1;--bp:#0f8f86;--lb:#e2406a;--far:#ec7414;--far2:#a8480c;--lab:light-dark(#6b7a86,#7d909b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Inter,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--sea);color:#fff;padding-bottom:22px}
+.top h1{font-size:clamp(34px,5vw,50px);font-weight:700;text-wrap:balance}
+.top p{margin:6px 0 0;color:#c9e2ec;max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:16px;padding:0;list-style:none;font-size:14px}
+.legend li{display:flex;align-items:center;gap:7px;white-space:nowrap}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+</style>
+<header class="band top"><div class="wrap">
+<h1>Palmer field calendar</h1>
+<p>Season plan, Mon 14 Dec 2026 to Sat 27 Mar 2027. Point 8 and Bonaparte every week, Amsler and Hermit boat runs on alternate weeks, Joubins and Wauwermans once a month each.</p>
+<ul class="legend">
+<li><i style="background:var(--p8)"></i>Point 8 (Mon)</li>
+<li><i style="background:var(--bp)"></i>Bonaparte (Wed)</li>
+<li><i style="background:var(--lb)"></i>Local boat, Amsler or Hermit (Tue)</li>
+<li><i style="background:var(--far)"></i>Joubins window, one day Thu to Sat</li>
+<li><i style="background:var(--far2)"></i>Wauwermans window, one day Thu to Sat</li>
+<li><i style="background:var(--lab)"></i>Sample processing</li>
+</ul>
+<div class="tbar">
+<div class="zkey"><span class="z g"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M2 6h19l3-3h2l-1 4-3 4H5C3 11 2 9 2 6z"/><rect x="9" y="2" width="5" height="4" rx="1"/></svg></span>Clear 07:00–09:00 <span class="z b"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M2 6h19l3-3h2l-1 4-3 4H5C3 11 2 9 2 6z"/><rect x="9" y="2" width="5" height="4" rx="1"/></svg><em>–6:30</em></span>Window before 07:00, open until the time shown <span class="z r"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M2 6h19l3-3h2l-1 4-3 4H5C3 11 2 9 2 6z"/><rect x="9" y="2" width="5" height="4" rx="1"/></svg><em>9:50</em></span>No window 07:00–09:00, next opening shown</div>
+<div class="lim" role="group" aria-label="Boat limit"><span>Tide limit</span><button type="button">Zodiac</button><button type="button">RHIB</button><button type="button">RHIB single-engine</button></div>
+</div>
+</div></header>
+
+<style>
+.main{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.main{grid-template-columns:minmax(0,1fr) 340px;align-items:start}.side{position:sticky;top:16px}}
+.dow,.wk{display:grid;grid-template-columns:4.6em repeat(7,minmax(0,1fr));gap:4px}
+.dow{font-size:13px;color:var(--mut);font-weight:600;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.dow span{text-align:center}
+.mo{font-family:"Barlow Condensed",sans-serif;font-size:22px;font-weight:700;margin:16px 0 4px}
+.wk{padding:4px 0;border-bottom:1px solid var(--line)}
+.wl{font-size:13px;color:var(--mut);line-height:1.25;padding-top:4px}
+.wl b{display:block;color:var(--ink);font-weight:600}
+.d{appearance:none;border:0;background:none;color:inherit;font:inherit;text-align:left;padding:3px 3px 4px;border-radius:7px;min-height:58px;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.d:hover{background:var(--card)}
+.d:focus-visible{outline:2px solid var(--p8);outline-offset:1px}
+.d.sel{background:var(--card);box-shadow:inset 0 0 0 2px var(--ink)}
+.n{font-size:13px;color:var(--mut);line-height:1;padding-left:2px}
+.c{font-family:"Barlow Condensed",sans-serif;font-weight:600;font-size:15px;line-height:1.1;color:#fff;border-radius:5px;padding:4px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c.p8{background:var(--p8)}.c.bp{background:var(--bp)}.c.la,.c.lb{background:var(--lb)}.c.fj{background:var(--far)}.c.fw{background:var(--far2)}
+.c.w1{border-radius:5px 0 0 5px;margin-right:-5px}.c.w2{border-radius:0;margin:0 -5px}.c.w3{border-radius:0 5px 5px 0;margin-left:-5px}
+@media(max-width:600px){.c.w1{margin-right:-2px}.c.w2{margin:0 -2px}.c.w3{margin-left:-2px}}
+.c.lab{background:none;color:var(--lab);box-shadow:inset 0 0 0 1.5px var(--lab)}
+.c.off,.c.spare{background:none;color:var(--mut);padding-left:2px}
+.c.hol{background:none;color:var(--lb);padding-left:2px}
+.s{display:none}
+@media(max-width:600px){.l{display:none}.s{display:inline}.dow,.wk{grid-template-columns:3.4em repeat(7,minmax(0,1fr));gap:2px}.c{font-size:13px;padding:3px 3px;text-align:center}.d{padding:2px 1px;min-height:50px}.wl{font-size:13px}}
+.note{font-size:13px;color:var(--mut);margin-top:12px}
+.z{display:inline-flex;align-items:center;gap:2px;line-height:1;white-space:nowrap}
+.z svg{width:22px;height:11px;flex:none}
+.z.g svg{fill:#1f6fd1}.z.b svg{fill:#f2b705;stroke:#7a5a00;stroke-width:.8}.z.r svg{fill:#d6303a}
+.z em{font-style:normal;font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}
+.z.r em{color:#d6303a}.z.b em{color:light-dark(#7a5a00,#f2c94c)}
+.d .z{padding-left:2px;min-height:13px}
+@media(max-width:600px){.d .z{flex-direction:column;align-items:flex-start;gap:1px}.d .z svg{width:18px;height:9px}.d .z em{font-size:12px}}
+.tl{list-style:none;padding:0!important}.tl li{margin:6px 0}.tl small{color:var(--mut);font-size:13px;padding-left:26px;display:block}
+.tbar{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;margin-top:16px;font-size:14px}
+.zkey{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;color:#c9e2ec}
+.zkey .z{background:#fff;border-radius:5px;padding:3px 5px;margin-left:8px}
+.zkey .z:first-child{margin-left:0}
+.lim{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.lim span{color:#c9e2ec;margin-right:4px}
+.lim button{font:inherit;font-size:14px;min-height:36px;padding:4px 12px;border-radius:18px;border:1.5px solid #c9e2ec;background:none;color:#fff;cursor:pointer}
+.lim button[aria-pressed=true]{background:#fff;color:var(--sea);border-color:#fff;font-weight:600}
+.lim button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+</style>
+<main class="band"><div class="wrap main">
+<section aria-label="Season calendar">
+<div class="dow"><span></span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+<div id="cal"></div>
+<p class="note">Boat icons use the station's hourly tide predictions against the <span data-limname></span>, read off the station tide chart. Wind and pressure can push the real tide about half a foot off, so check the live gauge on the day. Thu and Fri in weeks without a far window are for sample processing and weather make-up days. Christmas falls on a Friday processing day; New Year's Day falls inside the 31 Dec to 2 Jan Wauwermans window.</p>
+</section>
+
+<style>
+.side{display:grid;gap:18px}
+.panel{background:var(--card);border-radius:12px;padding:18px}
+.panel h2{font-size:30px;font-weight:700}
+.panel .when{color:var(--mut);font-size:14px;margin:2px 0 10px}
+.tag{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.panel ul{margin:8px 0 0;padding-left:18px}
+.panel li{margin:3px 0}
+.panel h3{font-size:18px;margin-top:14px}
+.tot{display:grid;gap:8px}
+.tot div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;align-items:center;gap:10px;font-size:14px}
+.bar{height:12px;border-radius:6px}
+.tot b{text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<aside class="side">
+<div class="panel" id="det" aria-live="polite"></div>
+<div class="panel">
+<h2>Season totals</h2>
+<p class="when">15 weeks of fieldwork</p>
+<div class="tot" id="tot"></div>
+</div>
+</aside>
+</div></main>
+
+<style>
+.ref{border-top:1px solid var(--line)}
+.grid3{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(16em,1fr))}
+.ref h2{font-size:28px;font-weight:700;margin-bottom:8px}
+.ref h3{font-size:20px;margin:0 0 4px}
+.ref ul{margin:4px 0 0;padding-left:18px}
+.ref p{margin:4px 0}
+</style>
+<section class="band ref"><div class="wrap grid3">
+<div>
+<h2>Sites</h2>
+<h3>Amsler cluster</h3><p>Amsler, Humble, Elephant</p>
+<h3>Hermit cluster</h3><p>Hermit, Christine, Limitrophe</p>
+<p>Local boat days sample one island and map the cluster.</p>
+<h3>Far</h3><p>Joubins and Wauwermans, alternating every other week so each gets one trip a month. Each is a Thu to Sat window for a single day trip.</p>
+</div>
+<div>
+<h2>Samples per site</h2>
+<ul>
+<li>In-situ snow physical measurements: density, depth, grain size</li>
+<li>9 algae and dust samples (3 replicates per colour if possible)</li>
+<li>1 algae-free sample</li>
+<li>DNA: 1 per snow algae</li>
+<li>3 rBC: 2 surface, 1 subsurface</li>
+</ul>
+</div>
+<div>
+<h2>Time-lapse cameras (10)</h2>
+<ul>
+<li>Point 8, Bonaparte: checked weekly</li>
+<li>Amsler, Humble: Amsler runs</li>
+<li>Hermit: Hermit runs</li>
+<li>Laggard: on the way during a local run</li>
+<li>Joubins (2): Howard, Robbins, monthly</li>
+<li>Wauwermans (2): Knight, Sinclair, monthly</li>
+</ul>
+<p><b>Ask Billy:</b> weather station locations in Wauwermans and Joubins.</p>
+</div>
+</div></section>
+
+<script>
+{
+const TIDE={"2026-12-14":[["g",null,""],["g",null,"15:55–16:20"],["g",null,"13:15–19:20"]],"2026-12-15":[["g",null,""],["g",null,""],["g",null,"14:00–19:20"]],"2026-12-16":[["g",null,""],["g",null,""],["g",null,"14:50–19:00"]],"2026-12-17":[["g",null,""],["g",null,""],["g",null,""]],"2026-12-18":[["g",null,""],["g",null,""],["g",null,""]],"2026-12-19":[["g",null,""],["g",null,""],["b","06:10","06:15–12:30"]],"2026-12-20":[["g",null,""],["g",null,""],["b","06:20","06:25–14:45"]],"2026-12-21":[["g",null,""],["g",null,"09:50–13:00"],["b","06:50","06:55–15:55"]],"2026-12-22":[["g",null,"10:30–14:20"],["g",null,"09:50–14:55"],["b","07:35","07:40–16:55"]],"2026-12-23":[["g",null,"10:50–15:40"],["g",null,"10:25–16:05"],["b","08:30","08:35–17:45"]],"2026-12-24":[["g",null,"11:35–16:30"],["g",null,"11:10–16:50"],["g",null,"09:35–18:25"]],"2026-12-25":[["g",null,"12:35–16:55"],["g",null,"12:10–17:20"],["g",null,"10:30–19:00"]],"2026-12-26":[["g",null,"13:45–16:55"],["g",null,"13:15–17:20"],["g",null,"11:30–19:15"]],"2026-12-27":[["g",null,""],["g",null,"14:40–16:45"],["g",null,"12:30–19:10"]],"2026-12-28":[["g",null,""],["g",null,""],["g",null,"13:25–18:45"]],"2026-12-29":[["g",null,""],["g",null,""],["g",null,"14:25–18:15"]],"2026-12-30":[["g",null,""],["g",null,""],["g",null,"15:40–17:20"]],"2026-12-31":[["g",null,""],["g",null,""],["r","07:40","04:30–07:40"]],"2027-01-01":[["g",null,""],["g",null,""],["r","09:50","04:55–09:50"]],"2027-01-02":[["g",null,""],["g",null,""],["b","05:30","05:35–12:00"]],"2027-01-03":[["g",null,""],["g",null,""],["b","06:20","06:25–14:05"]],"2027-01-04":[["g",null,""],["g",null,""],["b","07:15","07:20–15:20"]],"2027-01-05":[["g",null,""],["g",null,""],["b","08:15","08:20–16:10"]],"2027-01-06":[["g",null,""],["g",null,"11:50–14:10"],["g",null,"09:10–16:45"]],"2027-01-07":[["g",null,"13:25–14:15"],["g",null,"12:20–15:10"],["g",null,"10:00–17:20"]],"2027-01-08":[["g",null,"13:35–15:10"],["g",null,"12:50–15:45"],["g",null,"10:50–17:45"]],"2027-01-09":[["g",null,"14:15–15:20"],["g",null,"13:35–16:15"],["g",null,"11:30–18:10"]],"2027-01-10":[["g",null,""],["g",null,"14:20–16:20"],["g",null,"12:10–18:25"]],"2027-01-11":[["g",null,""],["g",null,""],["g",null,"12:50–18:35"]],"2027-01-12":[["g",null,""],["g",null,""],["g",null,"13:35–18:35"]],"2027-01-13":[["g",null,""],["g",null,""],["g",null,"14:25–18:20"]],"2027-01-14":[["g",null,""],["g",null,""],["g",null,"15:50–17:15"]],"2027-01-15":[["g",null,""],["g",null,""],["r","07:50","04:10–07:50"]],"2027-01-16":[["g",null,""],["g",null,""],["r","09:35","04:15–09:35"]],"2027-01-17":[["g",null,""],["g",null,""],["r","12:00","04:35–12:00"]],"2027-01-18":[["g",null,""],["g",null,""],["b","05:15","05:20–14:30"]],"2027-01-19":[["g",null,""],["g",null,"09:40–12:00"],["b","06:10","06:15–16:05"]],"2027-01-20":[["g",null,"11:10–13:55"],["g",null,"10:15–14:45"],["b","07:20","07:25–17:05"]],"2027-01-21":[["g",null,"11:50–15:20"],["g",null,"11:10–15:55"],["b","08:35","08:40–17:50"]],"2027-01-22":[["g",null,"12:45–16:05"],["g",null,"12:10–16:30"],["g",null,"10:00–18:25"]],"2027-01-23":[["g",null,"14:15–15:35"],["g",null,"13:25–16:30"],["g",null,"11:10–18:40"]],"2027-01-24":[["g",null,""],["g",null,""],["g",null,"12:15–18:30"]],"2027-01-25":[["g",null,""],["g",null,""],["g",null,"13:15–18:00"]],"2027-01-26":[["g",null,""],["g",null,""],["g",null,"14:15–17:20"]],"2027-01-27":[["g",null,""],["g",null,""],["g",null,"02:45–05:35, 15:40–16:20"]],"2027-01-28":[["g",null,""],["g",null,""],["r","07:15","02:45–07:15"]],"2027-01-29":[["g",null,""],["g",null,""],["r","08:25","03:15–08:25"]],"2027-01-30":[["g",null,""],["g",null,""],["r","09:30","03:55–09:30"]],"2027-01-31":[["g",null,""],["g",null,""],["r","10:45","04:45–10:45"]],"2027-02-01":[["g",null,""],["g",null,""],["b","05:35","05:40–12:30"]],"2027-02-02":[["g",null,""],["g",null,""],["b","06:50","06:55–14:35"]],"2027-02-03":[["g",null,""],["g",null,""],["b","08:10","08:15–15:45"]],"2027-02-04":[["g",null,""],["g",null,""],["g",null,"09:35–16:30"]],"2027-02-05":[["g",null,""],["g",null,""],["g",null,"10:30–17:00"]],"2027-02-06":[["g",null,""],["g",null,""],["g",null,"11:20–17:25"]],"2027-02-07":[["g",null,""],["g",null,""],["g",null,"12:00–17:40"]],"2027-02-08":[["g",null,""],["g",null,""],["g",null,"12:45–17:45"]],"2027-02-09":[["g",null,""],["g",null,""],["g",null,"13:30–17:40"]],"2027-02-10":[["g",null,""],["g",null,""],["g",null,"03:50–04:10, 14:30–17:20"]],"2027-02-11":[["g",null,""],["g",null,""],["g",null,"02:35–06:10"]],"2027-02-12":[["g",null,""],["g",null,""],["r","07:20","02:30–07:20"]],"2027-02-13":[["g",null,""],["g",null,""],["r","08:25","02:40–08:25"]],"2027-02-14":[["g",null,""],["g",null,"05:50–06:15"],["r","09:35","03:05–09:35"]],"2027-02-15":[["g",null,""],["g",null,""],["r","11:15","03:45–11:15"]],"2027-02-16":[["g",null,""],["g",null,""],["r","14:15","04:40–14:15"]],"2027-02-17":[["g",null,""],["g",null,""],["b","05:45","05:50–16:05"]],"2027-02-18":[["g",null,""],["g",null,""],["b","07:30","07:35–17:00"]],"2027-02-19":[["g",null,""],["g",null,""],["g",null,"09:35–17:40"]],"2027-02-20":[["g",null,""],["g",null,""],["g",null,"11:10–17:55"]],"2027-02-21":[["g",null,""],["g",null,""],["g",null,"12:20–17:40"]],"2027-02-22":[["g",null,""],["g",null,""],["g",null,"13:35–16:50"]],"2027-02-23":[["g",null,""],["g",null,""],["g",null,"02:20–03:15"]],"2027-02-24":[["g",null,""],["g",null,""],["g",null,"01:10–05:30"]],"2027-02-25":[["g",null,""],["g",null,"03:55–04:10"],["g",null,"01:20–06:40"]],"2027-02-26":[["g",null,""],["g",null,"03:40–05:30"],["r","07:30","01:45–07:30"]],"2027-02-27":[["g",null,""],["g",null,"04:10–06:15"],["r","08:15","02:25–08:15"]],"2027-02-28":[["g",null,""],["g",null,"05:35–06:15"],["r","08:55","03:05–08:55"]],"2027-03-01":[["g",null,""],["g",null,""],["r","09:35","03:50–09:35"]],"2027-03-02":[["g",null,""],["g",null,""],["r","10:25","04:50–10:25"]],"2027-03-03":[["g",null,""],["g",null,""],["b","06:15","06:20–11:55"]],"2027-03-04":[["g",null,""],["g",null,""],["b","08:40","08:45–14:40"]],"2027-03-05":[["g",null,""],["g",null,""],["g",null,"10:20–15:35"]],"2027-03-06":[["g",null,""],["g",null,""],["g",null,"11:20–16:10"]],"2027-03-07":[["g",null,""],["g",null,""],["g",null,"12:05–16:25"]],"2027-03-08":[["g",null,""],["g",null,""],["g",null,"12:55–16:25"]],"2027-03-09":[["g",null,""],["g",null,""],["g",null,"14:00–16:10"]],"2027-03-10":[["g",null,""],["g",null,""],["g",null,"01:10–04:55"]],"2027-03-11":[["g",null,""],["g",null,""],["g",null,"00:55–06:00"]],"2027-03-12":[["g",null,""],["g",null,"02:55–04:45"],["g",null,"00:55–06:50"]],"2027-03-13":[["g",null,"03:30–05:20"],["g",null,"02:55–05:55"],["r","07:40","01:15–07:40"]],"2027-03-14":[["g",null,"03:50–06:10"],["g",null,"03:20–06:35"],["r","08:30","01:45–08:30"]],"2027-03-15":[["g",null,"04:40–06:30"],["r","07:10","04:00–07:10"],["r","09:25","02:20–09:25"]],"2027-03-16":[["g",null,""],["b","05:25","05:30–07:15"],["r","10:35","03:05–10:35"]],"2027-03-17":[["g",null,""],["g",null,""],["r","13:10","04:05–13:10"]],"2027-03-18":[["g",null,""],["g",null,""],["b","05:35","05:40–15:30"]],"2027-03-19":[["g",null,""],["g",null,""],["g",null,"09:25–16:20"]],"2027-03-20":[["g",null,""],["g",null,""],["g",null,"11:45–16:30"]],"2027-03-21":[["g",null,""],["g",null,""],["g",null,"13:35–15:45"]],"2027-03-22":[["g",null,""],["g",null,""],["g",null,""]],"2027-03-23":[["g",null,""],["g",null,""],["g",null,"00:00–04:00, 23:40–24:00"]],"2027-03-24":[["g",null,""],["g",null,""],["g",null,"00:00–05:15, 23:55–24:00"]],"2027-03-25":[["g",null,"02:10–03:55"],["g",null,"01:40–04:25"],["g",null,"00:00–06:10"]],"2027-03-26":[["g",null,"02:15–04:55"],["g",null,"01:50–05:20"],["g",null,"00:25–06:50"]],"2027-03-27":[["g",null,"02:50–05:30"],["g",null,"02:25–05:55"],["r","07:25","01:00–07:25"]],"2027-03-28":[["g",null,"03:35–05:45"],["g",null,"03:05–06:15"],["r","07:55","01:35–07:55"]]};
+const MO=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const DN=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+const HOL={'2026-12-25':'Christmas','2027-01-01':"New Year's Day"};
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const add=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+const fmt=d=>DN[(d.getDay()+6)%7]+' '+d.getDate()+' '+MO[d.getMonth()].slice(0,3);
+const start=new Date(2026,11,14), WEEKS=15;
+const LIMS=[['Zodiac','−2.55 ft'],['RHIB','−2.3 ft'],['RHIB single-engine','−1.0 ft']];
+let lim=0;try{lim=+(localStorage.getItem('pfc-lim')||0)||0}catch(e){}
+const SAMPLES=['Snow density, depth, grain size','9 algae/dust samples (3 per colour)','1 algae-free sample','DNA, 1 per snow algae','3 rBC (2 surface, 1 subsurface)'];
+const INFO={
+ p8:{t:'Point 8',col:'--p8',l:'Point 8',s:'P8',items:['Weekly sampling site','Check the Point 8 time-lapse camera'],samp:1},
+ bp:{t:'Bonaparte',col:'--bp',l:'Bonaparte',s:'BP',items:['Weekly sampling site','Check the Bonaparte time-lapse camera'],samp:1},
+ la:{t:'Local boat: Amsler',col:'--lb',l:'Amsler',s:'Ams',items:['Amsler, Humble, Elephant','Sample one island, map the cluster','Cameras: Amsler, Humble'],samp:1},
+ lb:{t:'Local boat: Hermit',col:'--lb',l:'Hermit',s:'Her',items:['Hermit, Christine, Limitrophe','Sample one island, map the cluster','Camera: Hermit'],samp:1},
+ fj:{t:'Far boat: Joubins',col:'--far',l:'Joubins window',s:'Joub.',items:['One-day trip, any day in the Thu to Sat window','Cameras: Howard, Robbins','Process samples on the days you are not out','Ask Billy about the weather station location'],samp:1},
+ fw:{t:'Far boat: Wauwermans',col:'--far2',l:'Wauwermans window',s:'Wauw.',items:['One-day trip, any day in the Thu to Sat window','Cameras: Knight, Sinclair','Process samples on the days you are not out','Ask Billy about the weather station location'],samp:1},
+ lab:{t:'Sample processing',col:'--lab',l:'Processing',s:'Lab',items:['Process samples from the week']},
+ spare:{t:'Spare day',col:'--lab',l:'Spare',s:'·',items:['Weather make-up day or extra processing']},
+ off:{t:'Day off',col:'--lab',l:'Off',s:'',items:['No fieldwork planned']},
+ hol:{t:'Holiday',col:'--lb',l:'',s:'',items:['Station holiday']}
+};
+const FIELD=new Set(['p8','bp','la','lb','fj','fw']);const FAR=new Set(['fj','fw']);
+const weeks=[];
+for(let w=0;w<WEEKS;w++){
+ const mon=add(start,7*w), far=w%2===0, cl=w%2===0?'la':'lb', fd=(w/2)%2===0?'fj':'fw';
+ const days=[{t:'p8'},{t:cl},{t:'bp'},{t:far?fd:'lab'},{t:far?fd:'spare'},{t:far?fd:null},{t:'off'}];
+ days.forEach(x=>{const h=HOL[iso(x.date=add(mon,days.indexOf(x)))];if(h){x.hol=h;if(x.t==='lab'||x.t==='spare'||!x.t)x.t='hol'}});
+ weeks.push({w,mon,far,days});
+}
+const short=s=>s?s.replace(/^0/,''):'';const shown=(st,tm)=>st==='b'?'–'+short(tm):short(tm);
+const boat=(d)=>{const r=TIDE[iso(d)];if(!r)return '';const [st,tm]=r[lim];
+ const tip=st==='g'?'Clear launch 07:00–09:00':st==='b'?'Window before 07:00, open until '+tm:(tm?'No launch 07:00–09:00, next window '+tm:'No window today');
+ return `<span class="z ${st}" title="${tip}"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M2 6h19l3-3h2l-1 4-3 4H5C3 11 2 9 2 6z"/><rect x="9" y="2" width="5" height="4" rx="1"/></svg>${st==='g'?'':`<em>${shown(st,tm)}</em>`}</span>`};
+const chip=t=>t&&INFO[t]?`<span class="c ${t}"><span class="l">${INFO[t].l}</span><span class="s">${INFO[t].s}</span></span>`:'';
+const cal=document.getElementById('cal'), det=document.getElementById('det');
+let sel=[0,0];
+function render(){
+ let html='',lastM=-1;
+ weeks.forEach(W=>{
+  const m=W.days.find(x=>x.date.getDate()===1)||(W.w===0?W.days[0]:null);
+  if(m&&m.date.getMonth()!==lastM){lastM=m.date.getMonth();html+=`<div class="mo">${MO[lastM]} ${m.date.getFullYear()}</div>`}
+  html+=`<div class="wk"><div class="wl"><b>Wk ${W.w+1}</b>${W.mon.getDate()} ${MO[W.mon.getMonth()].slice(0,3)}</div>`;
+  W.days.forEach((x,i)=>{
+   const span='';
+   const lbl=x.hol?`<span class="c hol"><span class="l">${x.hol}</span><span class="s">Hol</span></span>`:'';
+   const isSel=sel[0]===W.w&&sel[1]===i?' sel':'';
+   html+=`<button class="d${isSel}" data-w="${W.w}" data-i="${i}"${span} aria-label="${fmt(x.date)}"><span class="n">${x.date.getDate()}</span>${boat(x.date)}${x.t==='hol'?'':(FAR.has(x.t)?`<span class="c ${x.t} w${i-2}">${i===3?`<span class="l">${INFO[x.t].l}</span><span class="s">${INFO[x.t].s}</span>`:'&nbsp;'}</span>`:chip(x.t))}${lbl}</button>`;
+  });
+  html+='</div>';
+ });
+ cal.innerHTML=html;
+ show(sel[0],sel[1]);
+ document.querySelectorAll('.lim button').forEach((b,i)=>b.setAttribute('aria-pressed',i===lim));
+ document.querySelectorAll('[data-limname]').forEach(e=>e.textContent=LIMS[lim][0]+' launch limit ('+LIMS[lim][1]+')');
+}
+const tideLine=(d,label)=>{const r=TIDE[iso(d)];if(!r)return '';const [st,tm,sp]=r[lim];
+ const s=st==='g'?'Clear launch window 07:00–09:00':st==='b'?'Launch before 07:00, open until '+tm:(tm?'No launch window 07:00–09:00; next opens '+tm:'No launch window today');
+ return `<li><span class="z ${st}"><svg viewBox="0 0 28 14" aria-hidden="true"><path d="M2 6h19l3-3h2l-1 4-3 4H5C3 11 2 9 2 6z"/><rect x="9" y="2" width="5" height="4" rx="1"/></svg></span> ${label?label+': ':''}${s}<br><small>Below limit: ${sp||'not today'}</small></li>`};
+function show(w,i){
+ sel=[w,i];
+ const W=weeks[w],x=W.days[i], t=x.t||'spare', I=INFO[t], farDay=FAR.has(x.t);
+ const when=fmt(x.date)+(farDay?' · window '+fmt(W.days[3].date)+' to '+fmt(W.days[5].date):'');
+ const tide=`<h3>Tide, ${LIMS[lim][0]} (${LIMS[lim][1]})</h3><ul class="tl">${farDay?[3,4,5].map(k=>tideLine(W.days[k].date,DN[k]+(k===i?' (this day)':''))).join(''):tideLine(x.date)}</ul>`;
+ det.innerHTML=`<h2><span class="tag" style="background:var(${I.col})"></span>${x.t?(x.t==='hol'?x.hol:I.t):'Open day'}</h2><p class="when">Week ${w+1} · ${when}</p><ul>${(x.t?I.items:['Nothing scheduled']).map(s=>`<li>${s}</li>`).join('')}</ul>${tide}${I.samp?`<h3>Sample checklist</h3><ul>${SAMPLES.map(s=>`<li>${s}</li>`).join('')}</ul>`:''}`;
+ cal.querySelectorAll('.sel').forEach(b=>b.classList.remove('sel'));
+ const b=cal.querySelector(`.d[data-w="${w}"][data-i="${i}"]`);if(b)b.classList.add('sel');
+}
+cal.addEventListener('click',e=>{const b=e.target.closest('.d');if(b)show(+b.dataset.w,+b.dataset.i)});
+document.querySelectorAll('.lim button').forEach((b,i)=>b.addEventListener('click',()=>{lim=i;try{localStorage.setItem('pfc-lim',i)}catch(e){}render()}));
+render();
+const count=t=>weeks.reduce((n,W)=>n+W.days.filter((x,i)=>x.t===t&&!(FAR.has(t)&&i!==3)).length,0);
+const rows=[['Point 8','p8','--p8'],['Bonaparte','bp','--bp'],['Amsler','la','--lb'],['Hermit','lb','--lb'],['Joubins','fj','--far'],['Wauwermans','fw','--far2']];
+const max=Math.max(...rows.map(r=>count(r[1])));
+document.getElementById('tot').innerHTML=rows.map(r=>{const n=count(r[1]);return `<div><span>${r[0]}</span><span class="bar" style="width:${n/max*100}%;background:var(${r[2]})"></span><b>${n}</b></div>`}).join('');
+}
+</script>
+</body>
+</html>
